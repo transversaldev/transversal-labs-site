@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Meta description: shown by Google and in link previews (iMessage, Slack, etc.).
-       Updated at launch (Nov 2026) — TODO comment removed since it's done.
-       Kept under ~160 characters so search results don't truncate it. -->
+  <!-- SHOWCASE VERSION (Nov 2026)
+       This is the SHORT AFI page for transversallabs.com. AFI's full, primary
+       website now lives at actionfigureinventory.tech (required by the .tech
+       No Excuses Fund). This page shows AFI off as company work and sends
+       visitors there for details.
+       The full original page is saved in git under the tag "afi-page-full".
+       To restore it: git checkout afi-page-full -- afi.html
+
+       Meta description kept under ~160 characters so search results don't truncate it. -->
   <meta name="description" content="Action Figure Inventory — track your collection, wishlist, and pre-orders right in your pocket. Now available on the App Store for iPhone." />
   <title>Transversal Labs — Action Figure Inventory App</title>
+  <!-- Canonical tag: tells Google the .tech site is the ORIGINAL AFI page and
+       this one is a summary, so the two don't compete in search results. -->
+  <link rel="canonical" href="https://actionfigureinventory.tech/" />
   <link rel="stylesheet" href="styles.css" />
   <style>
 
@@ -61,8 +70,7 @@
        Keeping the same visual treatment (accent-colored pill with pulsing
        dot) because it's an established pattern and the visual language of
        "something is in motion" still applies.
-       POST-LAUNCH TODO: swap badge text to "Available on the App Store"
-       and consider removing the pulsing dot (steady-state, not in motion). */
+ */
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -123,33 +131,37 @@
       box-shadow: 0 32px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
     }
 
-    /* ── Features ── */
-    .features {
+    /* ── Hero buttons row ──
+       Holds the App Store badge and the "Visit the AFI site" button side by side.
+       flex-wrap lets them stack on narrow phones instead of overflowing.
+       align-items: center lines the button up with the 48px-tall badge. */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    /* ── Highlights strip ──
+       Three short facts instead of the full six-card feature grid. The full
+       feature list lives on the .tech site; here we only need enough to
+       show what the app is. */
+    .highlights {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-4);
-      margin-top: var(--space-7);
+      margin-top: var(--space-6);
     }
 
-    .feature {
+    .highlight {
       background: var(--color-bg-card);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
       padding: var(--space-5);
     }
 
-    .feature__icon {
-      width: 38px;
-      height: 38px;
-      background: var(--color-accent-ghost);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: var(--space-4);
-    }
-
-    .feature__title {
+    .highlight__title {
       font-family: var(--font-display);
       font-size: 16px;
       font-weight: 600;
@@ -159,152 +171,16 @@
       margin-bottom: var(--space-2);
     }
 
-    .feature__body {
+    .highlight__body {
       font-size: 13px;
       color: var(--color-text-muted);
       line-height: 1.7;
     }
 
-    /* ── Screenshots ── */
-    .screenshots {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--space-5);
-      margin-top: var(--space-7);
-    }
-
-    .screenshot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .screenshot img {
-      width: 100%;
-      border-radius: 18px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
-    }
-
-    .screenshot__label {
-      font-family: var(--font-ui);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-text-muted);
-      text-align: center;
-    }
-
-    /* ── Launch section ──
-       Renamed .beta-section → .launch-section semantically. Same visual
-       pattern (bordered band, two-column layout) but repurposed from
-       "join the beta" to "thanks + coming soon + get notified at launch."
-       POST-LAUNCH TODO: this section becomes "Download Now" with the App
-       Store button replacing the notification CTA. */
-    .launch-section {
-      margin-top: var(--space-9);
-      background: var(--color-bg-secondary);
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-      padding: var(--space-9) 0;
-    }
-
-    .launch-inner {
-      display: grid;
-      grid-template-columns: 1fr 440px;
-      gap: var(--space-8);
-      align-items: start;
-    }
-
-    .launch-content__title {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--color-text-primary);
-      line-height: 1.1;
-      margin-bottom: var(--space-4);
-      margin-top: var(--space-3);
-    }
-
-    .launch-content__body {
-      font-size: 15px;
-      color: var(--color-text-muted);
-      line-height: 1.75;
-    }
-
-    /* Launch CTA card */
-    .launch-card {
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
-    }
-
-    .launch-card__title {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--color-text-primary);
-      margin-bottom: var(--space-5);
-    }
-
-    .launch-submit {
-      width: 100%;
-      margin-top: var(--space-2);
-      padding: 14px;
-      font-size: 14px;
-    }
-
-    .launch-note {
-      font-size: 12px;
-      color: var(--color-text-muted);
-      text-align: center;
-      margin-top: var(--space-3);
-      font-style: italic;
-    }
-
-      /* ── Launch QR code ──
-         Centered under the App Store button, separated by a thin divider so it
-         reads as a secondary option, not a competing CTA.
-         Hidden at phone width (580px, matching this page's existing phone
-         breakpoint): on a phone the button above is one tap away, and a QR
-         code can't be scanned from the same screen it's displayed on. */
-      .launch-qr {
-        text-align: center;
-        margin-top: var(--space-5);
-        padding-top: var(--space-5);
-        border-top: 1px solid var(--color-border);
-      }
-
-      .launch-qr img {
-        display: block;          /* removes the small gap browsers add under inline images */
-        margin: 0 auto;          /* centers the block-level image */
-        background: #fff;        /* QR scanners need contrast; guarantees a light
-                                    backing if the artwork has a transparent background */
-        padding: 8px;            /* quiet zone: scanners need a clear margin around the code */
-        border-radius: var(--radius-md);
-      }
-
-      @media (max-width: 580px) {
-        .launch-qr { display: none; }
-      }
-      
     @media (max-width: 900px) {
       .hero-layout { grid-template-columns: 1fr; }
       .hero-screenshot { display: none; }
-      .features { grid-template-columns: 1fr 1fr; }
-      .screenshots { grid-template-columns: repeat(2, 1fr); }
-      .launch-inner { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 580px) {
-      .features { grid-template-columns: 1fr; }
-      .screenshots { grid-template-columns: repeat(2, 1fr); }
+      .highlights { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -335,12 +211,10 @@
   </nav>
 
   <!-- ── Hero ──
-       Updated at launch (Nov 2026):
-         - Status badge now reads "Now on the App Store".
-         - Pulsing dot removed: the pulse signaled "something in motion"
-           (beta, review). The app is now live and steady-state, so a static
-           pill reads as more settled and confident.
-         - CTA is Apple's official badge artwork (see note at the button). -->
+       Same hero as the full page so the company site still looks the same.
+       Changes: shorter body copy, and a second button pointing to the .tech site.
+       Only ONE official Apple badge on the page (Apple's guideline), so the
+       .tech link is a normal text button, not a second badge. -->
   <div class="page-hero">
     <div class="container">
       <div class="hero-layout">
@@ -348,286 +222,62 @@
           <div class="status-badge">
             Now on the App Store
           </div>
-          <span class="eyebrow">iOS Application</span>
+          <span class="eyebrow">iOS Application · Android Coming Soon</span>
           <h1>Action Figure<br>Inventory</h1>
           <p class="hero-tagline">Like a whole 'nother collector in your pocket.</p>
-          <p class="hero-body">Action Figure Inventory is designed for optimal flexibility. Input as little or as much data on your toys as you like — all fields can be toggled on or off. Track the figures you're after in the Wishlist, document everything you have on pre-order, create CSV backups, bulk import entries, and much more.</p>
-          <!-- Hero CTA: Apple's official "Download on the App Store" badge.
-               - Artwork must be Apple's unmodified SVG (no recoloring, cropping,
-                 or animating) per Apple's marketing guidelines.
-               - Short URL format (apps.apple.com/app/id<number>) works in every
-                 country and survives any future listing rename.
-               - target="_blank" opens the store in a new tab so the visitor keeps
-                 our page; rel="noopener" is the standard security pairing for it.
-               - display:inline-block lets the link respect margin-top (plain
-                 inline links ignore vertical margins). -->
-          <a href="https://apps.apple.com/app/id6791011234"
-             target="_blank" rel="noopener"
-             style="display: inline-block; margin-top: var(--space-6);">
-            <img src="images/download-on-the-app-store.svg"
-                 alt="Download Action Figure Inventory on the App Store"
-                 height="48" />
-          </a>
+          <p class="hero-body">Our first app, built by a collector for collectors. Catalog your figures, track your wishlist and pre-orders, check eBay prices, and import or export your whole collection by CSV. Free on iPhone.</p>
+          <div class="hero-actions">
+            <!-- Official Apple badge: unmodified artwork, short-format URL. -->
+            <a href="https://apps.apple.com/app/id6791011234" target="_blank" rel="noopener">
+              <img src="images/download-on-the-app-store.svg"
+                   alt="Download Action Figure Inventory on the App Store"
+                   height="48" />
+            </a>
+            <!-- Main call to action for this page: send visitors to AFI's home.
+                 Opens in the same tab on purpose: it's a hand-off, not a side trip. -->
+            <a href="https://actionfigureinventory.tech" class="btn btn--primary">
+              Visit the AFI Site →
+            </a>
+          </div>
         </div>
         <div class="hero-screenshot">
-          <img src="images/FullLogo-7.png" alt="Action Figure Inventory App — figure detail screen" />
+          <img src="images/FullLogo-7.png" alt="Action Figure Inventory app logo" />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ── Features ── -->
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">What It Does</span>
-      <h2>Built for How<br>Collectors Actually Collect.</h2>
-
-      <div class="features">
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-            </svg>
-          </div>
-          <p class="feature__title">Flexible Entry</p>
-          <p class="feature__body">Fill in as much information as you want. Most fields are optional — so you can log a quick add or go deep with full details. Connect to eBay to see what the current asking prices for any figures are, right from the detail view.</p>
-        </div>
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-          </div>
-          <p class="feature__title">Wishlist</p>
-          <p class="feature__body">Track the figures you're after. Organize by toy line, manufacturer, or keep them ungrouped — however your brain works.</p>
-        </div>
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-            </svg>
-          </div>
-          <p class="feature__title">On Order</p>
-          <p class="feature__body">Track pre-orders from Hasbro Pulse, BigBadToyStore, or any retailer. See what's coming, how much you've committed, and your projected spending by month.</p>
-        </div>
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="8 17 12 21 16 17"/>
-              <line x1="12" y1="12" x2="12" y2="21"/>
-              <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/>
-            </svg>
-          </div>
-          <p class="feature__title">CSV Export</p>
-          <p class="feature__body">Export your collection details to a CSV file and save it to your device. Your data stays yours.</p>
-        </div>
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" y1="12" x2="9" y2="12"/>
-              <path d="M9 18H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
-            </svg>
-          </div>
-          <p class="feature__title">Bulk Import</p>
-          <p class="feature__body">Have a big collection? Import entries from a CSV instead of entering them individually.</p>
-        </div>
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <p class="feature__title">Built for iOS</p>
-          <p class="feature__body">Designed for iPhone. Performance and functionality to match design.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Screenshots ── -->
+  <!-- ── Highlights ──
+       Three short cards, then a link to the full details. Support stays
+       visible here because existing users may still land on this page
+       from old links. -->
   <section class="section--sm">
     <div class="container">
-      <span class="eyebrow">See It in Action</span>
-      <h2>A Look Inside.</h2>
-      <div class="screenshots">
-        <div class="screenshot">
-          <img src="images/add_toy.png" alt="Add Toy screen" />
-          <span class="screenshot__label">Add a Figure</span>
+      <span class="eyebrow">At a Glance</span>
+      <h2>Built for How<br>Collectors Actually Collect.</h2>
+
+      <div class="highlights">
+        <div class="highlight">
+          <p class="highlight__title">Flexible Entry</p>
+          <p class="highlight__body">Log a quick add or go deep with full details. Most fields are optional, and CSV import handles big collections in one shot.</p>
         </div>
-        <div class="screenshot">
-          <img src="images/wishlist.png" alt="Wishlist screen" />
-          <span class="screenshot__label">Wishlist</span>
+        <div class="highlight">
+          <p class="highlight__title">Wishlist &amp; Pre-Orders</p>
+          <p class="highlight__body">Track what you're hunting for and what's on order, including projected spending by month.</p>
         </div>
-        <div class="screenshot">
-          <img src="images/on_order.png" alt="On Order screen" />
-          <span class="screenshot__label">On Order</span>
-        </div>
-        <div class="screenshot">
-          <img src="images/impt_expt.png" alt="Export and Import screen" />
-          <span class="screenshot__label">Export &amp; Import</span>
+        <div class="highlight">
+          <p class="highlight__title">Your Data Stays Yours</p>
+          <p class="highlight__body">Export your full collection to CSV anytime. No lock-in.</p>
         </div>
       </div>
+
+      <p class="hero-body" style="margin-top: var(--space-6);">
+        Screenshots, the CSV import template, how-to guides, and what's coming next are all at
+        <a href="https://actionfigureinventory.tech" style="color: var(--color-accent);">actionfigureinventory.tech</a>.
+        Questions? Email <a href="mailto:Support@transversallabs.com" style="color: var(--color-accent);">Support@transversallabs.com</a>.
+      </p>
     </div>
   </section>
-
-  <!-- ── Resources ── -->
-  <section class="section--sm" id="template">
-    <div class="container">
-      <span class="eyebrow">Resources</span>
-      <h2>Tools &amp; Support.</h2>
-
-      <div class="features" style="margin-top: var(--space-7);">
-
-        <!-- CSV Template ──
-             CONSOLIDATED UPC warning: now covers both entering new UPCs AND
-             opening exported CSVs (the latter is also an Excel scientific-
-             notation trap and was missing from the previous version). -->
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="12" y1="18" x2="12" y2="12"/>
-              <line x1="9" y1="15" x2="15" y2="15"/>
-            </svg>
-          </div>
-          <p class="feature__title">Blank CSV Template</p>
-          <p class="feature__body">Starting fresh or entering a big collection? Download the blank import template, fill it in a spreadsheet, and import it into AFI in one shot — no manual entry required. The template includes an <strong style="color: var(--color-text-secondary);">AmountPaid</strong> column — use it to log what you actually paid for each figure, separate from the estimated value.</p>
-          <div style="margin-top: var(--space-4);">
-            <a href="downloads/AFI_Collection_Import_Template.csv"
-               download="AFI_Collection_Import_Template.csv"
-               class="btn btn--outline"
-               style="font-size: 12px; padding: 10px 18px;">
-              ↓ Download Template
-            </a>
-          </div>
-          <p class="feature__body" style="margin-top: var(--space-3); font-size: 13px;">
-            ⚠️ <strong style="color: var(--color-text-secondary);">Important — UPC columns and Excel:</strong> Whether you're <em>entering</em> new UPC barcodes into the template or <em>opening a CSV export</em> from AFI, format the UPC column as <strong style="color: var(--color-text-secondary);">Text</strong> in your spreadsheet app before you start editing. Otherwise long numbers get converted to scientific notation (e.g. <code>8.12345E+11</code>) and won't work correctly when you import back into AFI.
-          </p>
-        </div>
-
-        <!-- How to Import ──
-             Added mention of AmountPaid in step 3 so users know the column
-             exists and what it's for. Kept the step list structure. -->
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
-          </div>
-          <p class="feature__title">How to Import</p>
-          <p class="feature__body">New to bulk entry? Here's the fastest path into AFI for a large collection:</p>
-          <ol style="margin-top: var(--space-3); padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);">
-            <li style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">Download the blank template above and open it in Excel, Numbers, or Google Sheets.</li>
-            <li style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">Format the UPC column as <strong style="color: var(--color-text-secondary);">Text</strong> before entering any data.</li>
-            <li style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">Fill in your figures. Use the <strong style="color: var(--color-text-secondary);">AmountPaid</strong> column for what you paid and <strong style="color: var(--color-text-secondary);">Price</strong> for the current market value. Copy a row down to reuse shared fields like manufacturer and toy line — change the name and figure number per row.</li>
-            <li style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">Save as CSV and move the file to your iPhone (AirDrop, iCloud Drive, or email it to yourself).</li>
-            <li style="font-size: 13px; color: var(--color-text-muted); line-height: 1.6;">In AFI, open <strong style="color: var(--color-text-secondary);">Settings → Export &amp; Import → Import from CSV</strong> and select your file.</li>
-          </ol>
-          <!-- "Export includes unassigned items" note ──
-               Placed here (under How to Import) so it's near the Export &
-               Import context. Flagged visually with a small heading-style
-               line to make it scannable. -->
-          <p class="feature__body" style="margin-top: var(--space-4); font-size: 13px;">
-            ℹ️ <strong style="color: var(--color-text-secondary);">About exports:</strong> When you export your collection, the file includes <em>every</em> figure in AFI — including figures that aren't assigned to a specific collection. Nothing gets left behind.
-          </p>
-        </div>
-
-        <!-- Support ──
-             Updated: both mail links now point to Support@transversallabs.com
-             (capital S) for consistency with the privacy policy and to route
-             all public inquiries to the Support inbox rather than personal. -->
-        <div class="feature">
-          <div class="feature__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <p class="feature__title">Support</p>
-          <p class="feature__body">Questions, bug reports, or feature ideas — we want to hear them. AFI is actively developed and collector feedback directly shapes what gets built next.</p>
-          <div style="margin-top: var(--space-4);">
-            <a href="mailto:Support@transversallabs.com" class="btn btn--ghost" style="font-size: 12px; padding: 10px 18px;">
-              Email Support →
-            </a>
-          </div>
-          <p class="feature__body" style="margin-top: var(--space-3); font-size: 13px; color: var(--color-text-muted);">
-            You can also reach us at <a href="mailto:Support@transversallabs.com" style="color: var(--color-accent);">Support@transversallabs.com</a>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Launch section ──
-       Updated at launch (Nov 2026). Same visual block as the beta/review
-       versions so the page rhythm is preserved; content moves from
-       "coming soon + notify me" to "available now + thanks."
-
-       Decisions:
-         - Beta tester thanks kept: they shaped the app and it's good
-           community signal for new visitors.
-         - Status badge is static (no pulsing dot), matching the hero.
-         - Right-card CTA is a styled TEXT button, not a second Apple badge.
-           Apple's guidelines call for one App Store badge per layout; the
-           hero already has it. A text link to the App Store is fine; what
-           we must NOT do is build a look-alike badge.
-         - Beta-tester note tells TestFlight users how to switch safely
-           (CSV backup first), so the one support question we expect most
-           is answered up front.
-         - Section ID "launch" kept: nothing else links to it, and it
-           still describes the section. -->
-  <div class="launch-section" id="launch">
-    <div class="container">
-      <div class="launch-inner">
-        <div class="launch-content">
-          <div class="status-badge" style="margin-bottom: var(--space-4);">
-            Launched November 2026
-          </div>
-          <h2 class="launch-content__title">Now Available<br>on the App Store.</h2>
-          <p class="launch-content__body">Over the past few months, our beta testers put Action Figure Inventory through its paces — cataloging their collections, finding the rough edges, and shaping what shipped. The app is better because of them.</p>
-          <p class="launch-content__body" style="margin-top: var(--space-4);">AFI 1.0 is free and built by a collector, for collectors. Questions, ideas, or something you'd love to see next? We want to hear it — collector feedback drives what gets built.</p>
-        </div>
-
-        <div class="launch-card">
-          <p class="launch-card__title">Get AFI</p>
-          <p style="font-family: var(--font-body); font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: var(--space-5);">
-            Free on the App Store for iPhone. <strong>Beta testers:</strong> export a CSV backup from the TestFlight version first, then install from the App Store.
-          </p>
-
-          <!-- Same App Store URL as the hero badge. Uses existing .btn and
-               .launch-submit styles, so no new CSS is needed. -->
-          <a href="https://apps.apple.com/app/id6791011234"
-             target="_blank" rel="noopener"
-             class="btn btn--primary launch-submit"
-             style="display: block; text-align: center; text-decoration: none;">
-            View on the App Store →
-          </a>
-          <p class="launch-note">Free · Built for iPhone</p>
-          <!-- QR code (desktop/tablet only) ──
-               For visitors on a laptop who can't install from there: scan with
-               a phone and land on the App Store listing. Hidden on phone-width
-               screens via the .launch-qr media query (you can't scan your own
-               screen). QR artwork generated by Apple's App Store Marketing
-               Tools, so it points to the official listing URL. -->
-          <div class="launch-qr">
-            <img src="images/afi-app-store-qr.png"
-                 alt="QR code linking to Action Figure Inventory on the App Store"
-                 width="120" height="120" />
-            <p class="launch-note" style="margin-top: var(--space-2);">On a computer? Scan with your iPhone.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
 
   <!-- ── Footer ──
        Fixed: line previously had Class="footer__link" (capital C) which is
